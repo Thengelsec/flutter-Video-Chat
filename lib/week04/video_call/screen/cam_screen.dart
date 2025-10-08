@@ -29,9 +29,12 @@ class _CamScreenState extends State<CamScreen> {
       appBar: AppBar(
         title: Text('LIVE'),
       ),
-      body: Center(
-        child: Text('Cam Screen'),
-      ),
+      body: FutureBuilder(  // Future값을 기반으로 위젯 렌더링  
+        future: init(),
+        builder: (BuildContext context, AsyncSnapShot snapshot) {
+          
+        }
+      )
     );
   }
 }
