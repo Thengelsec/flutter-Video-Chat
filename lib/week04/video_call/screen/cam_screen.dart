@@ -131,4 +131,28 @@ class _CamScreenState extends State<CamScreen> {
       ),
     );
   }
+
+  // build() 함수 바로 아래에 작성하면 됩니다.
+  Widget renderSubView() {
+    if(uid != null){
+      // AgoraVideoView 위젯을 사용하면
+      // 동영상을 화면에 보여주는 위젯을 구현할 수 있습니다.
+      return AgoraVideoView(
+        // VideoViewController를 매개변수로 입력해주면
+        // 해당 컨트롤러가 제공하는 동영상 정보를
+        // AgoraVideoView 위젯을 통해 보여줄 수 있습니다.
+        controller: VideoViewController(
+          rtcEngine: engine!,
+
+          // VideoCanvas에 0을 입력해서 내 영상을 보여줍니다.
+          canvas: const VideoCanvas(uid: 0),
+        ),
+      );
+    } else{
+
+      // 아직 내가 채널에 접속하지 않았다면
+      // 로딩 화면을 보여줍니다.
+      return CircularProgressIndicator();
+    }
+  }
 }
