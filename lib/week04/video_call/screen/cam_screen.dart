@@ -139,7 +139,7 @@ class _CamScreenState extends State<CamScreen> {
                         width: 120,
                         child: renderSubView(),
                       ),
-                    ), // 여기
+                    ),
                   ]
                 )
               )
