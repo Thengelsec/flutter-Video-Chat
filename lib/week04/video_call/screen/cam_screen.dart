@@ -127,10 +127,7 @@ class _CamScreenState extends State<CamScreen> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              
-            ]
-          
-            children: [
+              Expanded()
               renderMainView(), // 상대방이 찍는 화면
               Align(  // 내가 찍는 화면
                 alignment: Alignment.topLeft, // 왼쪽 위에 위치
