@@ -9,6 +9,8 @@ class CamScreen extends StatefulWidget {
 }
 
 class _CamScreenState extends State<CamScreen> {
+  Future resp = await
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
