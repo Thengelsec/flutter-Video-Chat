@@ -124,7 +124,9 @@ class _CamScreenState extends State<CamScreen> {
             );
           }
 
-          return Stack( // 2
+          return Column(
+            
+          )
             children: [
               renderMainView(), // 상대방이 찍는 화면
               Align(  // 내가 찍는 화면
