@@ -26,6 +26,58 @@ class _CamScreenState extends State<CamScreen> {
       throw '카메라 또는 마이크 권한이 없습니다.';
     }
 
+    if (engine == null) {
+      // 엔진이 정의되지 않았으면 새로 정의하기
+      engine = createAgoraRtcEngine();
+
+      // 아고라 엔진을 초기화합니다.
+      await engine!.initialize(
+
+        // 초기화할 때 사용할 설정을 제공합니다.
+        RtcEngineContext(
+
+          // 미리 저장해둔 APP ID를 입력합니다.
+          appId: APP_ID,
+          // 라이브 동영상 송출에 최적화합니다.
+          channelProfile: ChannelProfileType.channelProfileLiveBroadcasting,
+        ),
+      );
+
+      engine!.registerEventHandler(
+        // 아고라 엔진에서 받을 수 있는 이벤트 값들 등록
+        RtcEngineEventHandler(
+          onJoinChannelSuccess: (RtcConnection connection, int elapsed) {
+
+            // 채널 접속에 성공했을 때 실행
+            print('채널에 입장했습니다. uid : ${connection.localUid}');
+            setState(() {
+              this.uid = connection.localUid;
+            });
+          },
+          onLeaveChannel: (RtcConnection connection, RtcStats stats) {
+            // 채널을 퇴장했을 때 실행
+            print('채널 퇴장');
+            setState(() {
+              uid = null;
+            });
+          },
+          onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
+
+            // 다른 사용자가 접속했을 때 실행
+            print('상대가 채널에 입장했습니다. uid : $remoteUid');
+            setState(() {
+              otherUid = remoteUid;
+            });
+          },
+          onUserOffline: (RtcConnection connection, int remoteUid, UserOfflineReasonType reason) {
+
+            // 다른 사용자가 채널을 나갔을 때 실행
+            print('상대가 채널에서 나갔습니다. uid')
+          }
+        )
+      )
+    }
+
     return true;
   }
 
