@@ -124,9 +124,14 @@ class _CamScreenState extends State<CamScreen> {
             );
           }
 
-          return Center(  // 나머지 상황에 권한 있음을 표시
-            child: Text('모든 권한이 있습니다!'),
-          );
+          return Stack(
+            children: [
+              renderMainView(), // 상대방이 찍는 화면
+              Align(  // 내가 찍는 화면
+                alignment: Alignment.topLeft, // 왼쪽 위에 위치
+              )
+            ]
+          )
         }
       ),
     );
