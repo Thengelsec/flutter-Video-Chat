@@ -140,7 +140,13 @@ class _CamScreenState extends State<CamScreen> {
                         child: renderSubView(),
                       ),
                     ),
-                  ]
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.0),
+                child: ElevatedButton(  // 뒤로 가기 기능 및 채널 퇴장 기능
+                  
                 )
               )
             ],
