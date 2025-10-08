@@ -99,8 +99,10 @@ class _EntryButton extends StatelessWidget {
         ElevatedButton(
           onPressed: () {
             Navigator.of(context).push( // 영상 통화 스크린으로 이동
-              
-            )
+              MaterialPageRoute(
+                builder: (_) => CamScreen(),
+              ),
+            );
           },
           child: Text('입장하기'),
         ),
