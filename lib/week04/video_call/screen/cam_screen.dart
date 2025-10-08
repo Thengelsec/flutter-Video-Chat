@@ -12,8 +12,8 @@ class CamScreen extends StatefulWidget {
 
 class _CamScreenState extends State<CamScreen> {
   RtcEngine? engine;  // 아고라 엔진을 저장할 변수
-  int? uid;     // 내 ID
-  int? otherUid // 상대방 ID
+  int? uid;       // 내 ID
+  int? otherUid;  // 상대방 ID
 
   Future<bool> init() async { // 권한 관련 작업 모두 실행
     final resp = await [Permission.camera, Permission.microphone].request();
