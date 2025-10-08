@@ -6,7 +6,19 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Text('Home Screen'),
+      backgroundColor: Colors.blue[100]!,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              Expanded(child: _Logo()), //로고
+              Expanded(child: _Image()),  // 중앙 이미지
+              Expanded(child: _EntryButton()),  // 화상 통화 시작 버튼
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
