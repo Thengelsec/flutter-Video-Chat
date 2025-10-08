@@ -155,4 +155,28 @@ class _CamScreenState extends State<CamScreen> {
       return CircularProgressIndicator();
     }
   }
+  Widget renderMainView() {   // 상대 핸드폰이 찍는 화면 렌더링
+    if (otherUid != null) {
+      return AgoraVideoView(
+        // VideoViewController.remote 생성자를 이용하면
+        // 상대방의 동영상을 AgoraVideoView 그려낼 수 있습니다.
+        controller: VideoViewController.remote(
+          rtcEngine: engine!,
+
+          // uid에 상대방 ID를 입력해줍니다.
+          canvas: VideoCanvas(uid: otherUid),
+          connection: const RtcConnection(channelId: CHANNEL_NAME),
+        ),
+      );
+    } else {
+      // 상대가 아직 채널에 들어오지 않았다면
+      // 대기 메시지를 보여줍니다.
+      return Center(
+        child: const Text(
+          '다른 사용자가 입장할 때까지 대기해주세요',
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+  }
 }
