@@ -97,7 +97,11 @@ class _EntryButton extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ElevatedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.of(context).push( // 영상 통화 스크린으로 이동
+              
+            )
+          },
           child: Text('입장하기'),
         ),
       ],
