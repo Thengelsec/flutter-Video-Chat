@@ -128,16 +128,19 @@ class _CamScreenState extends State<CamScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-              renderMainView(), // 상대방이 찍는 화면
-                  Align(  // 내가 찍는 화면
-                    alignment: Alignment.topLeft, // 왼쪽 위에 위치
-                    child: Container(
-                      color: Colors.grey,
-                      height: 160,
-                      width: 120,
-                      child: renderSubView(),
-                    ),
-                  ), // 여기
+                child: Stack(
+                  
+                    renderMainView(), // 상대방이 찍는 화면
+                    Align(  // 내가 찍는 화면
+                      alignment: Alignment.topLeft, // 왼쪽 위에 위치
+                      child: Container(
+                        color: Colors.grey,
+                        height: 160,
+                        width: 120,
+                        child: renderSubView(),
+                      ),
+                    ), // 여기
+                )
               )
             ],
           );
