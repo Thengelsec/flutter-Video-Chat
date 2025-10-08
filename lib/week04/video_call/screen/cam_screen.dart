@@ -123,7 +123,7 @@ class _CamScreenState extends State<CamScreen> {
               child: CircularProgressIndicator(),
             );
           }
-
+          // 기존 'return Stack(' 코드를 수정하세요.
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
