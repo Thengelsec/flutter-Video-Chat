@@ -16,6 +16,9 @@ class _CamScreenState extends State<CamScreen> {
   int? uid;       // 내 ID
   int? otherUid;  // 상대방 ID
 
+  // FutureBuilder의 재실행을 막기 위해 Future를 저장할 변수 선언
+  Future<bool>? initFuture;
+
   Future<bool> init() async { // 권한 관련 작업 모두 실행
     final resp = await [Permission.camera, Permission.microphone].request();
 
