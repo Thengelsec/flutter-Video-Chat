@@ -118,7 +118,7 @@ class _CamScreenState extends State<CamScreen> {
         title: Text('LIVE'),
       ),
       body: FutureBuilder(  // Future값을 기반으로 위젯 렌더링  
-        future: init(),
+        future: initFuture,
         builder: (BuildContext context, AsyncSnapshot snapshot) {
           if(snapshot.hasError) { // Future 실행 후 에러가 있을 때
             return Center(
