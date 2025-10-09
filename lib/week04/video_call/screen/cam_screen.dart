@@ -95,7 +95,7 @@ class _CamScreenState extends State<CamScreen> {
         // 영상과 관련된 여러 가지 설정을 할 수 있습니다.
         // 현재 프로젝트에서는 불필요합니다.
         options: ChannelMediaOptions(),
-        uid: 1, // 테스트용
+        uid: Random().nextInt(4294967294) + 1,
       );
     }
 
