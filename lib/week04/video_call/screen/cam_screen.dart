@@ -19,6 +19,12 @@ class _CamScreenState extends State<CamScreen> {
   // FutureBuilder의 재실행을 막기 위해 Future를 저장할 변수 선언
   Future<bool>? initFuture;
 
+  void initState() {
+    super.initState();
+    // 화면이 생성될 때 딱 한번만 init()을 실행하고 그 결과를 변수에 저장
+    initFuture = init();
+  }
+
   Future<bool> init() async { // 권한 관련 작업 모두 실행
     final resp = await [Permission.camera, Permission.microphone].request();
 
